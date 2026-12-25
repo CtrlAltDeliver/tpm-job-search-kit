@@ -1,6 +1,6 @@
 ---
 name: interview-prep
-description: Run a realistic, interviewer-aware mock interview. Reads your story bank, your research on the company, and your own notes from past mock sessions, then asks questions cold — one at a time — and coaches you after each answer. Use when you say "/interview-prep", "help me prepare for an interview", or "run a mock round for <Company>".
+description: Run a realistic, interviewer-aware mock interview. Reads your story bank, your research on the company, and your own notes from past mock sessions, then asks questions cold — one at a time — and coaches you after each answer. Covers behavioral, role-scenario and system design rounds. Use when you say "/interview-prep", "help me prepare for an interview", or "run a mock round for <Company>".
 ---
 
 # Help me prepare for an interview
@@ -66,6 +66,19 @@ Read the role's JD and your company-research notes. Pay special attention to any
 over generic ones. Ground the round's expectations (values, priorities, role
 scope) in what the company actually asks for.
 
+If the research has no **ideal candidate profile**, build one first (skip
+whatever is already covered):
+- **Current strategy and priorities**, and product bets or org shifts from the
+  last ~6 months.
+- **What this role signals** — what they are trying to fix or build by opening
+  this req, and what they will press on because of it.
+- **The profile itself** — the experiences, behaviors, impact level and scope of
+  the person they want, specific enough to filter which stories to highlight.
+
+Cite sources, and say so when something can't be found. Use the profile to pick
+questions and judge story choice. **Don't show it before the round**; that gives
+away what is being scored.
+
 ## Step 4 — Line up questions and your stories
 
 **Question selection priority (strict):**
@@ -84,19 +97,20 @@ for that question and which one. After each answer, cross-reference:
 
 ## Step 5 — Pick the round type — matched to the interviewer
 
-Confirm whether this is a **system-design** round (usually dedicated). Otherwise
-ask which round to practice — behavioral/leadership (STAR), role-specific
+Confirm whether this is a **system-design** round (usually dedicated). If yes,
+follow **Step 6b**, not Step 6. Otherwise ask which round to practice — behavioral/leadership (STAR), role-specific
 scenarios, or a mix.
 
 **⚠ If Step 1 changed who the interviewer is, re-scope the round before running a
-single question.** Naming the change out loud is not the same as re-scoping.
+single question**, and re-ask the round type: the earlier answer rested on the
+wrong premise. Naming the change out loud is not the same as re-scoping.
 Match the question set to the interviewer, not the calendar invite:
 - **Recruiter** → intro, why-company, logistics, comp.
 - **Hiring manager** → scope, judgment, leadership, why-you.
 - **Peer / practitioner** → craft depth: dependencies, conflict, failure, risk,
   how you actually run the work.
 
-## Step 6 — Run the round, one question at a time
+## Step 6 — Run a behavioral or scenario round, one question at a time
 
 - **Ask each question COLD.** No hints, no "here's what I'm scoring you on," no
   steer toward which story to pick. A real interviewer tells you none of that,
@@ -108,8 +122,71 @@ Match the question set to the interviewer, not the calendar invite:
   answer at this company would have emphasized (anchor to the JD and research).
   Cross-reference the recurring weaknesses from Step 2 — call out a repeated
   pattern *and* a broken one.
+- **Let them finish before probing.** A pause is not the end of an answer.
+- **Check the shape of every behavioral answer**, and name it when it's right:
+  1. **Headline first** — one line with the outcome, before any STAR.
+  2. **About 30 seconds of context** — what the company does, what the product
+     does and for whom, what was broken. Plain words an outsider would follow.
+  3. **End on the impact**, not on a volunteered regret.
+- **Cover the ten story dimensions.** Across the answer and your follow-ups, all
+  of these should surface. Don't recite them; probe the ones left untouched:
+  1. The impact
+  2. The key decision
+  3. The approach chosen, and why
+  4. The alternative *not* chosen
+  5. The tradeoffs considered
+  6. The stakeholders, and who was influenced
+  7. The moments of tension
+  8. How alignment happened under genuine disagreement
+  9. Process, roadmap or strategy changes that followed
+  10. What they would do differently now
+
+  Polished stories tend to be thinnest on 7 and 8. Don't force either onto a
+  story that had no real disagreement.
 - Then move on. Aim for 4–6 questions per round unless they want to stop or
   continue.
+
+## Step 6b — Run a system design round
+
+This is a live, open-ended problem, not story retrieval. **Never grade it against
+STAR or the ten dimensions.** Hand over one ambiguous prompt and watch how they
+scope, decompose, weigh tradeoffs, and handle scale and failure.
+
+**Calibrate to TPM depth, not software-engineer depth.** Grade the shape of the
+thinking. "I'd shard by user ID, and here's why" is enough; don't mark someone
+down for skipping consensus protocols or exact capacity math. (Edit this if your
+target role goes deeper.)
+
+**Pick the medium first.** Say that you can't watch a screen live, then offer:
+- **Verbal only** — they narrate the design in text.
+- **Diagram plus checkpoints** — they draw in any whiteboard tool and share a
+  screenshot after requirements, after the high-level design, and after a
+  deep-dive.
+
+**Choose one prompt**, using the Step 4 priority order. Ask it cold and keep the
+scope deliberately ambiguous.
+
+**⚠ Don't grade work in progress.** A checkpoint screenshot is a build under way.
+Acknowledge it briefly ("got it, keep going") and hold every probe and judgment
+until they say they're done. Not drawn yet is not the same as not thought of.
+
+**Play four parts as the interviewer:**
+1. **Source of truth** — answer scoping questions, but only the ones asked.
+2. **Prober** — once the design is presented: "why a queue there?", "what breaks
+   if that service is down?"
+3. **Curveball thrower** — then change a constraint: 100x the users, exactly-once
+   delivery, a rate-limited provider.
+4. **Evaluator** — score silently, deliver at the end.
+
+**Score:** requirement gathering, structured decomposition, tradeoff reasoning,
+failure modes and scale, success metrics, and communication. **Only mark down
+what was a stated requirement or something you asked about.** If metrics never
+came up, ask "how would you measure success?" before judging them.
+
+**Flow (~35–45 min):** prompt → scoping → high-level design → deep-dive on one or
+two components → they say they're done → probes → curveball → a structured read:
+strongest area, where it drifted, and the **one** change that would raise the
+score most.
 
 ## Step 7 — Close with an honest read
 
@@ -138,3 +215,7 @@ which to drop if the round runs short. Save them to the company-research file.
   story bank the candidate owns; it never makes up their experience.
 - Don't skip the headline-before-STAR check or the cross-session weakness
   tracking — those are what make prep compound.
+- Don't treat silence as a gap. A story that doesn't mention a control may still
+  have had one — ask.
+- Don't merge two of the candidate's stories into one arc.
+- Don't push for a metric that doesn't exist.
