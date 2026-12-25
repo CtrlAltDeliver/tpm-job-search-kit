@@ -16,6 +16,7 @@ so most of the work on day one is setting up *your* content — not the tooling.
 |---|---|
 | `.claude/skills/apply/` | `/apply` — finds fresh TPM roles, scores them against your rubric, dedups against what you've already applied to, and hands you the top 3 worth your morning (with the story to lead with). |
 | `.claude/skills/interview-prep/` | `/interview-prep` — runs a full mock interview round tailored to the actual interviewer, asks questions cold, coaches after each answer, and tracks your weak spots across sessions. |
+| `.claude/skills/rejection-learnings/` | `/rejection-learnings` — reads why you turned roles down, spots the patterns, and proposes soft rules so `/apply` stops resurfacing them. Nothing goes live until you say yes. |
 | `Job-applications-TPM/` | Your application pipeline — trackers, per-company folders, and the discovery engine. |
 | `TPM-Stories/` | Your STAR story bank. The mock interview reads this. |
 | `company-context/` | Per-company research files (`/apply` and `/interview-prep` both read these). |
@@ -35,7 +36,7 @@ other two in as you go:
 ## What you need
 
 - **[Claude Code](https://claude.com/claude-code)** — the skills (`SKILL.md` files) are a Claude Code construct. The discovery *engine* is plain Python and runs anywhere, but the routines assume Claude Code. Reading/writing the `.xlsx` trackers and creating `.docx` job-description files use the **`xlsx` and `docx` skills that ship with Claude Code** — nothing extra to install.
-- **Python 3.8+** — for the discovery engine (`pip install pyyaml`).
+- **Python 3.8+** — for the discovery engine (`pip install pyyaml openpyxl`).
 - **Your own connectors, optionally** — these are per-user integrations you enable in *your* Claude Code, authenticated to *your* accounts. There is nothing to download here, and nobody ships theirs to anyone — the skill detects whether each is present and **skips those steps gracefully** when it isn't. `/apply` runs fine without them (discovery + scoring + trackers); connecting them just lights up more:
   - **Gmail** — the inbox sweep (auto-updates application statuses) and the daily summary draft.
   - **Browser (Claude-in-Chrome)** — interviewer LinkedIn lookup and referral search.
@@ -81,7 +82,9 @@ Copy the Python files from the
 - **Discovery:** `discover.py`, `title_filter.py`, `normalize.py`,
   `linkedin_fallback.py`, `config.py`, `ats-targets.yaml`.
 - **Folder/tracker layer** (what steps 1a, 2, and 5 of `/apply` call):
-  `read_jds.py`, `dedup_check.py`, `purge_opportunities.py`, `promote_pending.py`.
+  `read_jds.py`, `dedup_check.py`, `purge_opportunities.py`, `promote_pending.py`,
+  `add_opportunity.py`, `resolve_ats_url.py`, `tracker_io.py`,
+  `log_coverage_gaps.py`.
 
 Then install deps (PyYAML for discovery, openpyxl for the tracker layer — both in
 `requirements.txt`) and smoke-test:
@@ -106,6 +109,7 @@ Two files decide what counts as a good role for *you* — edit both:
 - Rename `Application tracker.template.xlsx` → `Application tracker.xlsx` and
   `TPM opportunities.template.xlsx` → `TPM opportunities.xlsx` (drop the
   `.template`).
+- Copy `rejection-learnings.template.md` → `rejection-learnings.md`.
 - Copy `priorities.example.md` → `priorities.md` and list your target companies.
 - Write at least 2–3 real STAR stories into `TPM-Stories/` and index them in
   `_index.md`. See the example story and `_index.template.md`.
@@ -118,6 +122,17 @@ Two files decide what counts as a good role for *you* — edit both:
 ```
 /interview-prep <Company>
 ```
+
+### 8. Teach it what you don't want
+
+When you mark a role `Worth Applying = N`, type a few words in
+`Reason for not applying`. Once you have a handful, run:
+
+```
+/rejection-learnings
+```
+
+Weekly is a good rhythm.
 
 ## What's shipped vs. what you build
 

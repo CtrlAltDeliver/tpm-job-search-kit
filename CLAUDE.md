@@ -1,8 +1,9 @@
 # Project instructions
 
 This is a personal TPM job-search + interview-prep workspace. The AI reads the
-folders below to run two routines: `/apply` (find and score roles) and
-`/interview-prep` (mock interviews). Edit this file to match how *you* work.
+folders below to run three routines: `/apply` (find and score roles),
+`/interview-prep` (mock interviews), and `/rejection-learnings` (learn from the
+roles you declined). Edit this file to match how *you* work.
 
 ## Folder map
 
@@ -12,6 +13,8 @@ folders below to run two routines: `/apply` (find and score roles) and
   - `Application tracker.xlsx` — roles you've applied to and their status.
   - `TPM opportunities.xlsx` — backlog of roles found but not yet applied to.
   - `priorities.md` — your ranked target companies.
+  - `rejection-learnings.md` — soft scoring rules learned from roles you declined.
+    Only you approve entries.
   - `Pending-applications/<Company>/` — roles queued to apply to (drop your
     tailored resume in the folder and the next `/apply` run promotes it).
   - `ats-targets.yaml` + the discovery Python scripts (from the apply-pipeline repo).

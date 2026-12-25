@@ -11,5 +11,14 @@ company-context/*.md
 !company-context/README.md
 mock-interviews/*.docx
 Job-applications-TPM/*.py
+rejection-learnings.md
+ats-coverage-gaps.csv
+*candidates.json
+*.err
+.*.lock
+.tracker-writes.log
+.last-status-check
 Job-applications-TPM/**/*.docx
+Job-applications-TPM/**/*.pdf
+Rejected/*/
 .DS_Store
